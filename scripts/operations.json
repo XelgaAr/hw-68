@@ -1,0 +1,141 @@
+[
+  {
+    "name": "insertOne",
+    "label": "Создать статью",
+    "method": "POST",
+    "path": "/api/articles",
+    "body": {
+      "title": "Лунный терминатор",
+      "content": "Свет у кромки кратера.",
+      "topic": "Наблюдения"
+    },
+    "status": 201,
+    "result": {
+      "insertedId": "6b1d6eb3a3df19de88c2e50a"
+    }
+  },
+  {
+    "name": "insertMany",
+    "label": "Добавить две записи",
+    "method": "POST",
+    "path": "/api/articles/bulk",
+    "body": [
+      {
+        "title": "Юпитер на рассвете",
+        "content": "На диске видны две полосы."
+      },
+      {
+        "title": "Сатурн вечером",
+        "content": "Кольца видны с ребра."
+      }
+    ],
+    "status": 201,
+    "result": {
+      "insertedIds": [
+        "6b1d6eb3a3df19de88c2e50b",
+        "6b1d6eb3a3df19de88c2e50c"
+      ],
+      "insertedCount": 2
+    }
+  },
+  {
+    "name": "updateOne",
+    "label": "Изменить описание",
+    "method": "PATCH",
+    "path": "/api/articles/6b1d6eb3a3df19de88c2e50a",
+    "body": {
+      "summary": "Длинные тени."
+    },
+    "status": 200,
+    "result": {
+      "matchedCount": 1,
+      "modifiedCount": 1
+    }
+  },
+  {
+    "name": "updateMany",
+    "label": "Назначить рубрику",
+    "method": "PATCH",
+    "path": "/api/articles/bulk",
+    "body": {
+      "filter": {
+        "ids": [
+          "6b1d6eb3a3df19de88c2e50b",
+          "6b1d6eb3a3df19de88c2e50c"
+        ]
+      },
+      "changes": {
+        "topic": "Планеты"
+      }
+    },
+    "status": 200,
+    "result": {
+      "matchedCount": 2,
+      "modifiedCount": 2
+    }
+  },
+  {
+    "name": "find",
+    "label": "Выбрать два поля",
+    "method": "GET",
+    "path": "/api/articles?ids=6b1d6eb3a3df19de88c2e50b,6b1d6eb3a3df19de88c2e50c&fields=title,topic",
+    "status": 200,
+    "result": {
+      "data": [
+        {
+          "title": "Юпитер на рассвете",
+          "topic": "Планеты"
+        },
+        {
+          "title": "Сатурн вечером",
+          "topic": "Планеты"
+        }
+      ],
+      "limit": 20,
+      "skip": 0
+    }
+  },
+  {
+    "name": "replaceOne",
+    "label": "Заменить статью",
+    "method": "PUT",
+    "path": "/api/articles/6b1d6eb3a3df19de88c2e50a",
+    "body": {
+      "title": "Луна во вторник",
+      "content": "Изменился угол освещения."
+    },
+    "status": 200,
+    "result": {
+      "matchedCount": 1,
+      "modifiedCount": 1
+    }
+  },
+  {
+    "name": "deleteOne",
+    "label": "Удалить статью",
+    "method": "DELETE",
+    "path": "/api/articles/6b1d6eb3a3df19de88c2e50a",
+    "status": 200,
+    "result": {
+      "deletedCount": 1
+    }
+  },
+  {
+    "name": "deleteMany",
+    "label": "Удалить пару записей",
+    "method": "DELETE",
+    "path": "/api/articles/bulk",
+    "body": {
+      "filter": {
+        "ids": [
+          "6b1d6eb3a3df19de88c2e50b",
+          "6b1d6eb3a3df19de88c2e50c"
+        ]
+      }
+    },
+    "status": 200,
+    "result": {
+      "deletedCount": 2
+    }
+  }
+]

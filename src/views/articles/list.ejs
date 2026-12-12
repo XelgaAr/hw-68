@@ -1,0 +1,10 @@
+<%- include('../partials/header') %>
+<div class="page-head"><h1><%= authorId ? 'Статьи автора' : 'Все статьи' %></h1></div>
+<% if (articles.length) { %>
+<div class="grid archive"><% for (const article of articles) { %><%- include('../partials/card', { article }) %><% } %></div>
+<% } else { %><p>Публикаций пока нет.</p><% } %>
+<% if (skip || more) { const params = authorId ? '&authorId=' + authorId : '' %>
+  <div class="section-head section"><% if (skip) { %><a href="?skip=<%= Math.max(0,skip-12) + params %>">← Назад</a><% } %>
+    <% if (more) { %><a href="?skip=<%= (skip+12) + params %>">Далее →</a><% } %></div>
+<% } %>
+<%- include('../partials/footer') %>

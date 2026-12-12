@@ -1,0 +1,8 @@
+*
+!package.json
+!package-lock.json
+!index.mjs
+!src/
+!src/**
+!scripts/
+!scripts/**

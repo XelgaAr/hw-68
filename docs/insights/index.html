@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Статистика журнала · Зенит</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead wrap">
+  <a class="brand" href="../" aria-label="Зенит — главная"><span class="brand-icon" aria-hidden="true"></span>Зенит</a>
+  <p class="mast-note">Журнал о космосе</p>
+  <nav aria-label="Разделы журнала">
+    
+      <a href="../articles/" >Статьи</a>
+    
+      <a href="../users/" >Авторы</a>
+    
+      <a href="../insights/" aria-current="page">Статистика</a>
+    
+      <a href="../workbench/" >Практикум</a>
+    
+    <a href="../studio/">Редакция</a>
+    <a href="../access/" >Кабинет</a>
+  </nav>
+</header>
+<main class="wrap" id="main">
+
+
+<div class="page-head compact"><h1>Статистика журнала</h1></div>
+<div class="metrics">
+  
+    <div><span>Статей</span><strong>3</strong></div>
+  
+    <div><span>Рубрик</span><strong>3</strong></div>
+  
+    <div><span>Знаков в текстах</span><strong>1 429</strong></div>
+  
+</div>
+<div class="report">
+  <section>
+    <h2>По рубрикам</h2>
+    
+    <table>
+      <thead><tr><th>Рубрика</th><th>Статей</th><th>Авторов</th><th>Ср. длина</th></tr></thead>
+      <tbody>
+        <tr><th>Луна<span class="bar" style="width:100%"></span></th>
+          <td>1</td><td>1</td><td>613</td></tr>
+      
+        <tr><th>Марс<span class="bar" style="width:100%"></span></th>
+          <td>1</td><td>1</td><td>389</td></tr>
+      
+        <tr><th>Сатурн<span class="bar" style="width:100%"></span></th>
+          <td>1</td><td>1</td><td>427</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Уникальные авторы внутри каждой рубрики. Средняя длина текста указана в знаках с пробелами.</p>
+    
+  </section>
+  <section class="exports">
+    <h2>Выгрузка данных</h2>
+    <p>Снимок начального выпуска. В каждом файле одна строка соответствует одному документу.</p>
+    
+      <a download="articles.ndjson" href="./articles.ndjson">Статьи <span>NDJSON ↓</span></a>
+    
+      <a download="users.ndjson" href="./users.ndjson">Авторы <span>NDJSON ↓</span></a>
+    
+      <a download="topics.json" href="./topics.json">Статистика <span>JSON ↓</span></a>
+    
+  </section>
+</div>
+</main>
+<footer class="wrap footer"><span>Зенит</span><span>Журнал о космосе</span></footer>
+</body>
+</html>
+

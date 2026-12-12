@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+<% const total = stats.reduce((sum, row) => sum + row.count, 0)
+   const chars = stats.reduce((sum, row) => sum + row.characters, 0)
+   const fmt = n => n.toLocaleString('ru-RU') %>
+<div class="page-head compact"><h1>Статистика журнала</h1></div>
+<div class="metrics">
+  <% for (const [label, value] of [['Статей', total], ['Рубрик', stats.length], ['Знаков в текстах', chars]]) { %>
+    <div><span><%= label %></span><strong><%= fmt(value) %></strong></div>
+  <% } %>
+</div>
+<div class="report">
+  <section>
+    <h2>По рубрикам</h2>
+    <% if (stats.length) { %>
+    <table>
+      <thead><tr><th>Рубрика</th><th>Статей</th><th>Авторов</th><th>Ср. длина</th></tr></thead>
+      <tbody><% for (const item of stats) { %>
+        <tr><th><%= item.topic %><span class="bar" style="width:<%= item.count / stats[0].count * 100 %>%"></span></th>
+          <td><%= fmt(item.count) %></td><td><%= fmt(item.authors) %></td><td><%= fmt(item.avgLength) %></td></tr>
+      <% } %></tbody>
+    </table>
+    <p class="note">Уникальные авторы внутри каждой рубрики. Средняя длина текста указана в знаках с пробелами.</p>
+    <% } else { %><p>Публикаций пока нет.</p><% } %>
+  </section>
+  <section class="exports">
+    <h2>Выгрузка данных</h2>
+    <p><%= staticSite ? 'Снимок начального выпуска. В каждом файле одна строка соответствует одному документу.' : 'Сервер передаёт документы по одному в формате NDJSON. Чтение начинается с первой порции данных.' %></p>
+    <% for (const [label, path, file] of [['Статьи', 'articles/stream', 'articles.ndjson'], ['Авторы', 'users/stream', 'users.ndjson'], ['Статистика', 'stats/topics', 'topics.json']]) { %>
+      <a download="<%= file %>" href="<%= staticSite ? './' + file : '/api/' + path %>"><%= label %> <span><%= file.split('.')[1].toUpperCase() %> ↓</span></a>
+    <% } %>
+  </section>
+</div>
+<%- include('partials/footer') %>

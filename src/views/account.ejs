@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+<section class="account">
+  <h1><%= title %></h1>
+  <% if (staticSite) { %>
+    <p>На GitHub Pages открыт демонстрационный выпуск журнала. Чтобы войти и сохранить данные в MongoDB, запустите сервер из папки проекта.</p>
+    <pre>npm ci
+npm run demo</pre>
+    <a class="back" href="<%= root %>workbench/">Посмотреть запросы к MongoDB →</a>
+  <% } else if (mode === 'account') { %>
+    <p><strong><%= currentUser.name %></strong><br><%= currentUser.email %></p>
+    <% if (studio) { %><a class="action" href="/studio/">Открыть редакцию →</a><% } %>
+    <a class="back" href="/workbench/">Практикум MongoDB →</a>
+    <form method="post" action="/logout"><button class="plain">Выйти из аккаунта</button></form>
+  <% } else { const signup = mode === 'register' %>
+    <% if (error) { %><p class="alert" role="alert"><%= error %></p><% } %>
+    <form method="post" action="/<%= mode %>">
+      <input type="hidden" name="next" value="<%= target %>">
+      <% if (signup) { %><label>Имя <span>(по желанию)</span><input name="name" maxlength="80" value="<%= name %>" autocomplete="name"></label><% } %>
+      <label>Электронная почта<input type="email" name="email" required maxlength="254" value="<%= email %>" autocomplete="email"></label>
+      <label>Пароль <span>(12–128 символов)</span><input type="password" name="password" minlength="12" maxlength="128" required autocomplete="<%= signup ? 'new-password' : 'current-password' %>"></label>
+      <button class="action"><%= signup ? 'Создать аккаунт' : 'Войти' %></button>
+    </form>
+    <a class="back" href="/<%= signup ? 'login' : 'register' %>?next=<%= encodeURIComponent(target) %>"><%= signup ? 'Уже есть аккаунт? Войти' : 'Создать аккаунт' %></a>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<div class="page-head compact">
+  <h1>Практикум MongoDB</h1>
+  <p class="lead">Создание, изменение и удаление трёх временных статей. Для каждого шага показаны запрос и ответ сервера.</p>
+</div>
+<div class="run-panel">
+  <p id="run-status" role="status">Сохранённый запуск · 8 операций</p>
+  <% if (staticSite) { %><a href="<%= root %>access/">Запуск на своём компьютере →</a>
+  <% } else if (currentUser) { %>
+    <button class="action" id="run">Выполнить 8 операций</button>
+    <script type="module" src="/assets/run.mjs"></script>
+  <% } else { %><a href="/login?next=/workbench/">Войти и выполнить запросы →</a><% } %>
+</div>
+<section class="steps">
+  <% for (const [i, step] of steps.entries()) { %>
+    <details id="<%= step.name %>" <%= i === 0 ? 'open' : '' %>>
+      <summary><strong><%= step.name %></strong><span><%= step.label %></span><code><%= step.method %> · <%= step.status %></code></summary>
+      <div class="details-grid"><div><h3>Запрос</h3><pre><%= step.method + ' ' + step.path + (step.body ? '\n' + JSON.stringify(step.body, null, 2) : '') %></pre></div>
+      <div><h3>Ответ</h3><pre><%= JSON.stringify(step.result, null, 2) %></pre></div></div>
+    </details>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

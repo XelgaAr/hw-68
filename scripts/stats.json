@@ -1,0 +1,23 @@
+[
+  {
+    "count": 1,
+    "authors": 1,
+    "characters": 613,
+    "topic": "Луна",
+    "avgLength": 613
+  },
+  {
+    "count": 1,
+    "authors": 1,
+    "characters": 389,
+    "topic": "Марс",
+    "avgLength": 389
+  },
+  {
+    "count": 1,
+    "authors": 1,
+    "characters": 427,
+    "topic": "Сатурн",
+    "avgLength": 427
+  }
+]

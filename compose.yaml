@@ -1,0 +1,57 @@
+name: zenit-68
+services:
+  mongo:
+    image: mongo:8.0
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --host
+        - 127.0.0.1
+        - --eval
+        - |
+          if (!db.hello().setName)
+            rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'mongo:27017' }] })
+          quit(db.hello().isWritablePrimary ? 0 : 1)
+      interval: 5s
+      timeout: 10s
+      start_period: 20s
+      retries: 18
+  app:
+    build: .
+    init: true
+    command:
+      - sh
+      - -c
+      - npm run seed && exec ./node_modules/.bin/nodemon -L --watch src --watch index.mjs --ext mjs --ignore src/public index.mjs
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/zenit?replicaSet=rs0
+      MONGODB_DB: zenit
+      PORT: "3000"
+      AUTH_DB: /app/data/auth.sqlite
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./src:/app/src:ro
+      - ./index.mjs:/app/index.mjs:ro
+      - reader-data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/health').then(r => r.json()).then(x => process.exit(x.status === 'ok' && x.database === 'connected' ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      start_period: 20s
+      retries: 18
+volumes:
+  mongo-data:
+  reader-data:

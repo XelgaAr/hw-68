@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Практикум MongoDB · Зенит</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead wrap">
+  <a class="brand" href="../" aria-label="Зенит — главная"><span class="brand-icon" aria-hidden="true"></span>Зенит</a>
+  <p class="mast-note">Журнал о космосе</p>
+  <nav aria-label="Разделы журнала">
+    
+      <a href="../articles/" >Статьи</a>
+    
+      <a href="../users/" >Авторы</a>
+    
+      <a href="../insights/" >Статистика</a>
+    
+      <a href="../workbench/" aria-current="page">Практикум</a>
+    
+    <a href="../studio/">Редакция</a>
+    <a href="../access/" >Кабинет</a>
+  </nav>
+</header>
+<main class="wrap" id="main">
+
+<div class="page-head compact">
+  <h1>Практикум MongoDB</h1>
+  <p class="lead">Создание, изменение и удаление трёх временных статей. Для каждого шага показаны запрос и ответ сервера.</p>
+</div>
+<div class="run-panel">
+  <p id="run-status" role="status">Сохранённый запуск · 8 операций</p>
+  <a href="../access/">Запуск на своём компьютере →</a>
+  
+</div>
+<section class="steps">
+  
+    <details id="insertOne" open>
+      <summary><strong>insertOne</strong><span>Создать статью</span><code>POST · 201</code></summary>
+      <div class="details-grid"><div><h3>Запрос</h3><pre>POST /api/articles
+{
+  &#34;title&#34;: &#34;Лунный терминатор&#34;,
+  &#34;content&#34;: &#34;Свет у кромки кратера.&#34;,
+  &#34;topic&#34;: &#34;Наблюдения&#34;
+}</pre></div>
+      <div><h3>Ответ</h3><pre>{
+  &#34;insertedId&#34;: &#34;6b1d6eb3a3df19de88c2e50a&#34;
+}</pre></div></div>
+    </details>
+  
+    <details id="insertMany" >
+      <summary><strong>insertMany</strong><span>Добавить две записи</span><code>POST · 201</code></summary>
+      <div class="details-grid"><div><h3>Запрос</h3><pre>POST /api/articles/bulk
+[
+  {
+    &#34;title&#34;: &#34;Юпитер на рассвете&#34;,
+    &#34;content&#34;: &#34;На диске видны две полосы.&#34;
+  },
+  {
+    &#34;title&#34;: &#34;Сатурн вечером&#34;,
+    &#34;content&#34;: &#34;Кольца видны с ребра.&#34;
+  }
+]</pre></div>
+      <div><h3>Ответ</h3><pre>{
+  &#34;insertedIds&#34;: [
+    &#34;6b1d6eb3a3df19de88c2e50b&#34;,
+    &#34;6b1d6eb3a3df19de88c2e50c&#34;
+  ],
+  &#34;insertedCount&#34;: 2
+}</pre></div></div>
+    </details>
+  
+    <details id="updateOne" >
+      <summary><strong>updateOne</strong><span>Изменить описание</span><code>PATCH · 200</code></summary>
+      <div class="details-grid"><div><h3>Запрос</h3><pre>PATCH /api/articles/6b1d6eb3a3df19de88c2e50a
+{
+  &#34;summary&#34;: &#34;Длинные тени.&#34;
+}</pre></div>
+      <div><h3>Ответ</h3><pre>{
+  &#34;matchedCount&#34;: 1,
+  &#34;modifiedCount&#34;: 1
+}</pre></div></div>
+    </details>
+  
+    <details id="updateMany" >
+      <summary><strong>updateMany</strong><span>Назначить рубрику</span><code>PATCH · 200</code></summary>
+      <div class="details-grid"><div><h3>Запрос</h3><pre>PATCH /api/articles/bulk
+{
+  &#34;filter&#34;: {
+    &#34;ids&#34;: [
+      &#34;6b1d6eb3a3df19de88c2e50b&#34;,
+      &#34;6b1d6eb3a3df19de88c2e50c&#34;
+    ]
+  },
+  &#34;changes&#34;: {
+    &#34;topic&#34;: &#34;Планеты&#34;
+  }
+}</pre></div>
+      <div><h3>Ответ</h3><pre>{
+  &#34;matchedCount&#34;: 2,
+  &#34;modifiedCount&#34;: 2
+}</pre></div></div>
+    </details>
+  
+    <details id="find" >
+      <summary><strong>find</strong><span>Выбрать два поля</span><code>GET · 200</code></summary>
+      <div class="details-grid"><div><h3>Запрос</h3><pre>GET /api/articles?ids=6b1d6eb3a3df19de88c2e50b,6b1d6eb3a3df19de88c2e50c&amp;fields=title,topic</pre></div>
+      <div><h3>Ответ</h3><pre>{
+  &#34;data&#34;: [
+    {
+      &#34;title&#34;: &#34;Юпитер на рассвете&#34;,
+      &#34;topic&#34;: &#34;Планеты&#34;
+    },
+    {
+      &#34;title&#34;: &#34;Сатурн вечером&#34;,
+      &#34;topic&#34;: &#34;Планеты&#34;
+    }
+  ],
+  &#34;limit&#34;: 20,
+  &#34;skip&#34;: 0
+}</pre></div></div>
+    </details>
+  
+    <details id="replaceOne" >
+      <summary><strong>replaceOne</strong><span>Заменить статью</span><code>PUT · 200</code></summary>
+      <div class="details-grid"><div><h3>Запрос</h3><pre>PUT /api/articles/6b1d6eb3a3df19de88c2e50a
+{
+  &#34;title&#34;: &#34;Луна во вторник&#34;,
+  &#34;content&#34;: &#34;Изменился угол освещения.&#34;
+}</pre></div>
+      <div><h3>Ответ</h3><pre>{
+  &#34;matchedCount&#34;: 1,
+  &#34;modifiedCount&#34;: 1
+}</pre></div></div>
+    </details>
+  
+    <details id="deleteOne" >
+      <summary><strong>deleteOne</strong><span>Удалить статью</span><code>DELETE · 200</code></summary>
+      <div class="details-grid"><div><h3>Запрос</h3><pre>DELETE /api/articles/6b1d6eb3a3df19de88c2e50a</pre></div>
+      <div><h3>Ответ</h3><pre>{
+  &#34;deletedCount&#34;: 1
+}</pre></div></div>
+    </details>
+  
+    <details id="deleteMany" >
+      <summary><strong>deleteMany</strong><span>Удалить пару записей</span><code>DELETE · 200</code></summary>
+      <div class="details-grid"><div><h3>Запрос</h3><pre>DELETE /api/articles/bulk
+{
+  &#34;filter&#34;: {
+    &#34;ids&#34;: [
+      &#34;6b1d6eb3a3df19de88c2e50b&#34;,
+      &#34;6b1d6eb3a3df19de88c2e50c&#34;
+    ]
+  }
+}</pre></div>
+      <div><h3>Ответ</h3><pre>{
+  &#34;deletedCount&#34;: 2
+}</pre></div></div>
+    </details>
+  
+</section>
+</main>
+<footer class="wrap footer"><span>Зенит</span><span>Журнал о космосе</span></footer>
+</body>
+</html>
+

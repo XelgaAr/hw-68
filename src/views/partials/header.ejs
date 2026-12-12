@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Зенит</title>
+  <link rel="stylesheet" href="<%= root %>assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="masthead wrap">
+  <a class="brand" href="<%= root %>" aria-label="Зенит — главная"><span class="brand-icon" aria-hidden="true"></span>Зенит</a>
+  <p class="mast-note">Журнал о космосе</p>
+  <nav aria-label="Разделы журнала">
+    <% for (const [path,label] of [['articles','Статьи'], ['users','Авторы'], ['insights','Статистика'], ['workbench','Практикум']]) { %>
+      <a href="<%= root + path %>/" <% if (section === path) { %>aria-current="page"<% } %>><%= label %></a>
+    <% } %>
+    <% if (studio) { %><a href="<%= root %>studio/">Редакция</a><% } %>
+    <a href="<%= staticSite ? root + 'access/' : '/protected' %>" <% if (section === 'account') { %>aria-current="page"<% } %>>Кабинет</a>
+  </nav>
+</header>
+<main class="wrap" id="main">
